@@ -1,7 +1,7 @@
 /* 모바일 청첩장 공통 스크립트 (시안 3종 공용) */
 (function () {
   const W = window.WEDDING || {};
-  const date = new Date(W.date || '2027-02-21T16:00:00+09:00');
+  const date = new Date(W.date || '2027-02-21T16:40:00+09:00');
 
   // 캘린더
   document.querySelectorAll('[data-calendar]').forEach((el) => {
