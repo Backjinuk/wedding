@@ -2,30 +2,694 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>모바일 청첩장 시안 비교</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2f5641">
+<title>오승준 · 엄정은 결혼합니다</title>
+<meta name="description" content="2027년 2월 21일 일요일 오후 4시 40분, 오승준 · 엄정은의 결혼식에 초대합니다.">
+<!-- 카카오톡/문자 공유 미리보기 카드. og:image 는 assets/photos/og.jpg (1200x630) -->
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://backjinuk.github.io/wedding/">
+<meta property="og:url" content="https://backjinuk.github.io/wedding/">
+<meta property="og:title" content="오승준 · 엄정은 결혼합니다">
+<meta property="og:description" content="2027년 2월 21일 일요일 오후 4시 40분">
+<meta property="og:image" content="https://backjinuk.github.io/wedding/assets/photos/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
+<link rel="stylesheet" href="assets/common.css?v=202611251539">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous" defer></script>
 <style>
-  body { margin: 0; font-family: system-ui, sans-serif; background: #f1efec; color: #333; }
-  h1 { text-align: center; font-weight: 500; font-size: 20px; margin: 32px 0 8px; }
-  p.d { text-align: center; font-size: 13px; opacity: .6; margin: 0 0 24px; }
-  .row { display: flex; gap: 32px; justify-content: center; flex-wrap: wrap; padding: 0 16px 48px; }
-  .item { text-align: center; }
-  .item h2 { font-size: 15px; font-weight: 600; margin: 0 0 4px; }
-  .item span { font-size: 12px; opacity: .6; display: block; margin-bottom: 12px; }
-  .phone { width: 375px; height: 760px; border: 10px solid #222; border-radius: 40px; overflow: hidden; background: #fff; box-shadow: 0 20px 40px -20px rgba(0,0,0,.4); }
-  .phone iframe { width: 100%; height: 100%; border: 0; }
-  .item a { display: inline-block; margin-top: 12px; font-size: 13px; color: #8c7b6b; }
-  @media (max-width: 420px) { .phone { width: calc(100vw - 32px); } }
+  :root {
+    --bg: #f7f3ea; --text: #33403a; --muted: #5f6a61; --accent: #2f5641; --gold: #b6975a; --gold-ink: #7f6236; --line: #e2dccd; --sub: #eee8da;
+    --green: #2f5641; --green-2: #446f57; --font-body: 'Pretendard Variable', Pretendard, -apple-system, sans-serif; --en: 'DM Serif Display', serif;
+    --radius: 14px; --outer: #e4dfd2; --sun: #b5694f; --pager-on: #b6975a;
+    --gutter: clamp(20px, 6vw, 28px); --section-space: clamp(60px, 16vw, 76px);
+  }
+  .wrap > section { padding: var(--section-space) var(--gutter); }
+  .en { font-family: var(--en); }
+  .wrap { font-weight: 450; letter-spacing: -.015em; }   /* Pretendard: 살짝 도톰하고 촘촘하게 */
+  .wrap ::selection { color: var(--accent); background: #e3d2ab; }
+
+  /* 종이 질감 (아주 옅은 노이즈) */
+  :root { --paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .25 0 0 0 0 .15 .1 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  .wrap, .gallery-section, .wedding-date, .account-section, .green-band, footer { background-image: var(--paper); }
+  .gallery-section, .account-section { background-color: var(--sub); }
+
+  /* 섹션 머리 */
+  .sec-head { margin-bottom: 28px; }
+  .sec-head h2 { font-size: 26px; font-weight: 650; color: var(--accent); line-height: 1.3; }
+  .sec-head p { font-size: 14px; color: var(--muted); margin-top: 12px; }
+
+  /* 메인 */
+  .hero { padding-top: clamp(34px, 9vw, 44px); text-align: center; }
+  .hero h1 { font-family: var(--en); font-weight: 400; font-size: clamp(34px, 9vw, 44px); line-height: 1.12; color: var(--accent); padding: 0 24px; }
+  .hero h1 em { color: var(--gold-ink); }
+  .hero-photo { margin-top: 22px; }
+  .hero-photo img { width: 100%; aspect-ratio: 4/5; object-fit: cover; }
+  @keyframes up { from { opacity: 0; transform: translateY(14px); } }
+  .green-band { background: var(--green); color: #f1ece0; padding: 24px 24px 32px; text-align: center; }
+  .green-band .names { font-size: 22px; font-weight: 600; letter-spacing: .04em; }
+  .green-band .names span { font-family: var(--en); font-style: italic; color: #d9c18e; margin: 0 12px; letter-spacing: 0; }
+  .green-band .info { font-size: 14px; color: #e8e3d6; margin-top: 8px; line-height: 1.9; }
+
+  /* 인사말 */
+  .poem { font-size: 15px; line-height: 2.1; }
+  .family { margin: 32px auto 0; display: inline-grid; grid-template-columns: auto auto auto; column-gap: 10px; align-items: baseline; font-size: 15px; line-height: 2.4; text-align: left; }
+  .family .rel { color: var(--muted); font-size: 13px; }
+  .family b { font-size: 17px; }
+
+  /* 신랑신부 소개 */
+  .duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .pcard { text-align: center; }
+  .pcard .ph { overflow: hidden; border-radius: 8px; }
+  .pcard .ph img { width: 100%; aspect-ratio: 4/5; object-fit: cover; }
+  .pcard .groom img { transform: scale(1.85); transform-origin: 53% 51%; }
+  .pcard .bride img { transform: scale(1.18); transform-origin: 50% 40%; }
+  .pcard .body { padding-top: 14px; }
+  .pcard .role { color: var(--gold-ink); letter-spacing: .12em; font-size: 12px; }
+  .pcard .nm { font-size: 18px; font-weight: 700; margin: 2px 0 7px; }
+  .pcard .par { font-size: 12px; color: var(--muted); word-break: keep-all; }
+
+  /* 일시 */
+  .wedding-date { background-color: #e8ede4; }
+  .cal-card { background: #f7f3ea; color: var(--text); border-radius: var(--radius); padding: 22px 12px 14px; }
+  .cal-card .m { font-family: var(--en); font-weight: 400; font-size: 21px; color: var(--accent); margin-bottom: 6px; }
+  .cal-body .on { color: #fff; }
+  .cal-body .on::before { background: var(--green); }
+  .countdown { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 20px; }
+  .countdown div { border: 1px solid #d6ded2; border-radius: 10px; padding: 12px 0 8px; }
+  .countdown b { font-family: var(--en); font-weight: 400; font-size: 27px; display: block; line-height: 1.2; }
+  .countdown small { font-size: 10px; color: var(--muted); }
+  .wedding-date .note-line { margin-top: 24px; font-size: 14px; }
+  .wedding-date .note-line strong { color: var(--accent); }
+
+  .btn-main { display: block; width: 100%; padding: 15px; border-radius: 999px; background: var(--green); color: #f1ece0; font-size: 15px; }
+  .modal { position: fixed; inset: 0; background: rgba(30,40,35,.5); display: none; align-items: flex-end; justify-content: center; z-index: 80; }
+  .modal.open { display: flex; }
+  .sheet { background: var(--bg); width: 100%; max-width: 430px; border-radius: 22px 22px 0 0; padding: 30px 24px 36px; text-align: left; animation: sheetUp .35s ease; }
+  @keyframes sheetUp { from { transform: translateY(100%); } }
+  .sheet h3 { text-align: center; font-size: 18px; font-weight: 700; margin-bottom: 22px; }
+  .field { width: 100%; padding: 14px; border: 1px solid var(--line); border-radius: 12px; margin-bottom: 10px; font: inherit; background: #fff; }
+
+  /* 갤러리 */
+  .gallery { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: 8px; }
+  .gallery::-webkit-scrollbar { display: none; }
+  .gallery img { flex: 0 0 100%; min-width: 0; width: 100%; aspect-ratio: 2/3; object-fit: cover; scroll-snap-align: start; cursor: zoom-in; }
+  .gallery img:focus-visible { outline: 2px solid var(--gold-ink); outline-offset: -3px; }
+  .gallery-controls { position: relative; display: grid; grid-template-columns: auto auto auto; justify-content: center; align-items: center; gap: 18px; margin-top: 14px; }
+  .gallery-controls[hidden] { display: none; }
+  .gallery-controls button { min-width: 44px; min-height: 44px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; color: var(--accent); background: var(--card); }
+  .gallery-controls button:disabled { opacity: .45; cursor: default; }
+  .gallery-controls svg { width: 16px; height: 16px; }
+  .gallery-position { min-width: 7ch; color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+  .gallery-controls .gallery-rotation { position: absolute; inset-inline-end: 0; background: transparent; }
+  .gallery-rotation [hidden] { display: none; }
+  @media (prefers-reduced-motion: no-preference) {
+    .gallery { scroll-behavior: smooth; }
+  }
+
+  /* 오시는 길 / 계좌 */
+  .loc-name { font-size: 17px; font-weight: 600; }
+  .loc-addr { font-size: 14px; color: var(--muted); margin-top: 4px; }
+  .loc-addr button { min-height: 36px; padding-inline: 8px; color: var(--accent); font-size: 13px; text-decoration: underline; text-underline-offset: 3px; }
+  .venue-map { position: relative; isolation: isolate; height: 245px; margin: 18px 0 12px; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: var(--sub); }
+  #venueMap { height: 100%; }
+  .venue-map-fallback { position: absolute; z-index: 500; top: 50%; left: 50%; transform: translate(-50%, -50%); padding: 10px 15px; border-radius: var(--radius); background: var(--card); color: var(--accent); font-size: 13px; white-space: nowrap; }
+  .map-btns button { display: flex; justify-content: center; align-items: center; gap: 5px; min-height: 44px; padding-inline: 3px; white-space: nowrap; }
+  .map-btns img { width: 16px; height: 16px; border-radius: 4px; }
+  .traffic { display: grid; grid-template-columns: max-content 1fr; gap: 10px 16px; padding-top: 18px; margin-top: 24px; border-top: 1px solid var(--line); }
+  .traffic dt { margin: 0; color: var(--accent); }
+  .traffic dd { opacity: 1; color: var(--muted); }
+  .acc { background: #fff; }
+  .account-intro { font-size: 14px; color: var(--muted); line-height: 1.9; margin-bottom: 20px; }
+  .copy-btn { color: var(--accent); }
+
+  /* 오선지 구분선 */
+  .staff-div { display: block; width: 140px; height: 32px; margin: 0 auto; }
+
+  footer { background: var(--green); color: #f1ece0; text-align: center; padding: var(--section-space) var(--gutter); }
+  footer h2 { font-family: var(--en); font-weight: 400; font-style: italic; font-size: 40px; color: #d9c18e; }
+  footer p { font-size: 14px; opacity: .85; margin: 10px 0 26px; line-height: 2; }
+  .share { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .share button { padding: 14px 0; border-radius: 999px; font-size: 14px; border: 1px solid rgba(241,236,224,.35); }
+  .share .kakao { background: #fee500; border-color: #fee500; color: #191919; }
+
+  /* 방명록 */
+  .gb-list { display: grid; gap: 10px; text-align: left; }
+  .gb-item { background: #fff; border-radius: var(--radius); padding: 18px 18px 16px; box-shadow: 0 10px 24px -22px rgba(47,86,65,.7); animation: up .5s both; }
+  .gb-item .top { display: flex; align-items: baseline; gap: 8px; margin-bottom: 6px; }
+  .gb-item .who { font-weight: 700; font-size: 15px; color: var(--accent); }
+  .gb-item .when { font-family: var(--en); font-size: 12px; color: var(--muted); }
+  .gb-item .del { margin-left: auto; font-size: 18px; line-height: 1; color: var(--muted); padding: 0 2px; }
+  .gb-item .msg { font-size: 14px; line-height: 1.9; white-space: pre-wrap; word-break: break-word; }
+  .gb-empty { text-align: center; font-size: 14px; color: var(--muted); padding: 24px 0; }
+  .gb-more { display: block; margin: 16px auto 0; font-size: 13px; color: var(--muted); border-bottom: 1px solid var(--line); padding-bottom: 2px; }
+  .gb-more[hidden] { display: none; }
+  .gb-write { margin-top: 24px; }
+  textarea.field { resize: none; height: 120px; line-height: 1.7; }
+
+  /* 바텀시트: 아이폰 하단 홈바 영역 확보, 키보드 올라올 때 스크롤 */
+  .sheet { max-height: 92vh; overflow-y: auto; padding-bottom: calc(36px + env(safe-area-inset-bottom)); }
+  .sheet .sub { text-align: center; font-size: 13px; color: var(--muted); margin: -14px 0 18px; }
+  .btn-main:disabled { opacity: .55; }
+
+  /* 섹션 이동 */
+  .pager { right: max(2px, calc(50% - 213px)); gap: 0; }
+  .pager button, .pager button.on { display: grid; place-items: center; width: 24px; height: 24px; background: none; box-shadow: none; }
+  .pager button::before { content: ''; width: 6px; height: 6px; border-radius: 4px; background: #817d70; box-shadow: 0 0 0 1.5px var(--bg); }
+  .pager button.on::before { height: 14px; background: var(--accent); }
+  .pager-label { display: none; }
+
+  /* ───────── 마감 손질: 카드·버튼·숫자·포커스를 한 기준으로 통일 ───────── */
+  :root {
+    --card: #fffdf8;                                   /* 순백 대신 크림빛이 살짝 도는 카드 */
+    --hair: rgba(182,151,90,.16);                      /* 금색 머리카락 선 */
+    --shadow: 0 1px 2px rgba(31,58,43,.04), 0 14px 30px -24px rgba(31,58,43,.45);
+    --ease: cubic-bezier(.2,.7,.3,1);
+  }
+  /* 제목 줄바꿈 균형, 숫자는 폭을 맞춰 흔들리지 않게 */
+  .hero h1, .sec-head h2, footer h2 { text-wrap: balance; letter-spacing: -.005em; }
+  .countdown b, .cal-body, .cal-head, .gb-item .when, .rsvp-info, .acc-row small { font-variant-numeric: tabular-nums lining-nums; }
+
+  /* 섹션 머리: 제목 바로 아래 짧은 금색 선 (모든 섹션 동일) */
+  .sec-head p { letter-spacing: .02em; }
+  .sec-head h2::after { content: ''; display: block; width: 22px; height: 1px; margin: 14px auto 0; background: var(--gold); opacity: .7; }
+
+  /* 카드 공통: 같은 바탕·테두리·그림자 */
+  .gb-item, .acc, .cal-card { background: var(--card); border: 1px solid var(--line); }
+
+  /* 카운트다운 칸 */
+  .countdown div { background: var(--card); }
+  .countdown small { letter-spacing: .24em; }
+
+  /* 버튼: 누를 때 살짝 눌리는 느낌 */
+  .btn-main { font-weight: 600; letter-spacing: .02em; box-shadow: inset 0 0 0 1px rgba(182,151,90,.35), 0 10px 22px -16px rgba(31,58,43,.8); transition: transform .15s var(--ease), box-shadow .2s; }
+  .btn-main:active, .map-btns button:active, .share button:active, .copy-btn:active { transform: scale(.98); }
+  .map-btns button, .copy-btn, .share button { transition: transform .15s var(--ease), background .2s; }
+  .map-btns button { background: var(--card); border-color: var(--hair); font-weight: 500; }
+  .copy-btn { border-color: var(--hair); background: var(--bg); }
+
+  /* 키보드 포커스 표시 */
+  button:focus-visible, a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+  .field:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(182,151,90,.18); }
+
+  /* 바텀시트 손잡이 */
+  .sheet { padding-top: 34px; position: relative; }
+  .sheet::before { content: ''; position: absolute; top: 12px; left: 50%; width: 36px; height: 4px; margin-left: -18px; border-radius: 2px; background: var(--line); }
+
+  /* 연락하기 버튼: 혼주 이름 아래 작은 외곽선 버튼 */
+  .contact-btn { display: flex; width: fit-content; align-items: center; gap: 6px; margin: 32px auto 0; padding: 10px 22px; border: 1px solid var(--hair); border-radius: 999px; background: var(--card); color: var(--accent); font-size: 14px; font-weight: 600; box-shadow: var(--shadow); }
+  .contact-btn svg { width: 14px; height: 14px; fill: var(--gold); }
+  .contact-sheet .contact-group + .contact-group { margin-top: 22px; }
+  .contact-sheet .side { font-size: 13px; font-weight: 600; color: var(--gold-ink); padding-bottom: 8px; border-bottom: 1px solid var(--hair); }
+  .c-row { display: grid; grid-template-columns: 52px 1fr auto auto; align-items: center; gap: 8px; padding: 12px 0; border-bottom: 1px solid var(--hair); font-size: 15px; }
+  .c-row .r { font-size: 13px; color: var(--muted); }
+  .c-row .n { font-weight: 600; }
+  .c-row a { font-size: 13px; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--hair); background: var(--card); color: var(--accent); text-decoration: none; }
+
+  /* 날짜 문구: '승준 ♥ 정은의 결혼식이 N일 남았습니다' */
+  .wedding-date .note-line { font-size: 15px; margin-top: 28px; }
+  .wedding-date .note-line .heart { color: #d98b7a; margin: 0 2px; }
+  .wedding-date .note-line strong { font-weight: 700; }
+
+  /* 마지막 화면 사진 */
+  .closing-photo { width: 62%; max-width: 224px; aspect-ratio: 4/5; object-fit: cover; margin: 0 auto 22px; border-radius: 999px 999px 12px 12px; border: 2px solid rgba(182,151,90,.55); }
+
+  .reveal { transform: translateY(10px); transition-duration: .45s; }
+
+  /* 움직임 줄이기 설정이면 등장 효과 없이 바로 보이게 */
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .gb-item { animation: none; }
+  }
 </style>
 </head>
 <body>
-  <h1>모바일 청첩장 시안</h1>
-  <p class="d">각 화면 안에서 스크롤하거나, 아래 링크로 단독 페이지를 열어 확인하세요.</p>
-  <div class="row">
-    <div class="item"><h2>A. Classic</h2><span>화이트 · 명조 · 정갈한 기본형</span><div class="phone"><iframe src="design1-classic.html"></iframe></div><a href="design1-classic.html" target="_blank">단독으로 열기</a></div>
-    <div class="item"><h2>B. Romantic</h2><span>아이보리 · 아치 프레임 · 꽃잎</span><div class="phone"><iframe src="design2-romantic.html"></iframe></div><a href="design2-romantic.html" target="_blank">단독으로 열기</a></div>
-    <div class="item"><h2>C. Modern</h2><span>다크 · 흑백 사진 · 매거진형</span><div class="phone"><iframe src="design3-modern.html"></iframe></div><a href="design3-modern.html" target="_blank">단독으로 열기</a></div>
-    <div class="item"><h2>D. Perfect Duet</h2><span>플루트 × 골프 · 그린 · 오선지</span><div class="phone"><iframe src="design4-duet.html"></iframe></div><a href="design4-duet.html" target="_blank">단독으로 열기</a></div>
+
+<div class="wrap">
+
+  <!-- 메인 -->
+  <header class="hero" data-nav="첫 화면">
+    <h1>A Perfect <em>Duet</em></h1>
+    <div class="hero-photo"><img src="assets/photos/main.jpg" alt="메인 사진" fetchpriority="high"></div>
+    <div class="green-band">
+      <p class="names">오승준<span>&amp;</span>엄정은</p>
+      <p class="info">2027년 2월 21일 일요일 오후 4시 40분<br>문정 루이비스컨벤션 그레이스홀</p>
+    </div>
+  </header>
+
+  <!-- 인사말 -->
+  <section>
+    <div class="sec-head reveal">
+      <h2>초대합니다</h2>
+    </div>
+    <p class="poem reveal">
+      서로의 하루에 귀 기울이며<br>
+      천천히 같은 박자로 걸어온 저희가<br>
+      이제 부부로 첫걸음을 내딛습니다.<br><br>
+      소중한 분들을 모시고 그 시작을 함께하고 싶습니다.
+    </p>
+    <div class="family reveal">
+      <span>오진일 · 강은순</span><span class="rel">의 아들</span><b>오승준</b>
+      <span>엄태억 · 이옥주</span><span class="rel">의 딸</span><b>엄정은</b>
+    </div>
+    <button class="contact-btn reveal" onclick="document.getElementById('contact').classList.add('open')">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+      연락하기
+    </button>
+  </section>
+
+  <svg class="staff-div" viewBox="0 0 140 32" aria-hidden="true">
+    <path d="M0 11H140 M0 15H140 M0 19H140 M0 23H140 M0 27H140" fill="none" stroke="#d9cfb8"/>
+    <g fill="#a4854f">
+      <ellipse cx="61" cy="22" rx="4" ry="2.8" transform="rotate(-18 61 22)"/>
+      <path d="M64 7h1v15h-1z"/>
+      <ellipse cx="78" cy="17" rx="4" ry="2.8" transform="rotate(-18 78 17)"/>
+      <path d="M81 2h1v15h-1z"/>
+    </g>
+  </svg>
+
+  <!-- 신랑 신부 -->
+  <section>
+    <div class="sec-head reveal">
+      <h2>신랑 · 신부</h2>
+    </div>
+    <div class="duo reveal">
+      <div class="pcard">
+        <div class="ph groom">
+          <img src="assets/photos/g15-full.jpg" alt="꽃다발을 든 신랑 오승준" loading="lazy" decoding="async">
+        </div>
+        <div class="body">
+          <p class="role">신랑</p>
+          <p class="nm">오승준</p>
+          <p class="par">오진일 · 강은순의 아들</p>
+        </div>
+      </div>
+      <div class="pcard">
+        <div class="ph bride">
+          <img src="assets/photos/g17-full.jpg" alt="플루트를 든 신부 엄정은" loading="lazy" decoding="async">
+        </div>
+        <div class="body">
+          <p class="role">신부</p>
+          <p class="nm">엄정은</p>
+          <p class="par">엄태억 · 이옥주의 딸</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 일시 -->
+  <section class="wedding-date">
+    <div class="sec-head reveal">
+      <h2>예식 안내</h2>
+      <p>2027년 2월 21일 일요일 오후 4시 40분</p>
+    </div>
+    <div class="cal-card reveal">
+      <p class="m">February 2027</p>
+      <div data-calendar></div>
+    </div>
+    <div class="countdown reveal" data-countdown>
+      <div><b data-u="d">00</b><small>DAYS</small></div>
+      <div><b data-u="h">00</b><small>HRS</small></div>
+      <div><b data-u="m">00</b><small>MIN</small></div>
+      <div><b data-u="s">00</b><small>SEC</small></div>
+    </div>
+    <p class="note-line reveal" id="ddayLine">승준 <span class="heart">♥</span> 정은의 결혼식이 <strong id="ddayDays"></strong> 남았습니다</p>
+  </section>
+
+  <!-- 갤러리 -->
+  <section class="gallery-section">
+    <div class="sec-head reveal">
+      <h2>웨딩 갤러리</h2>
+    </div>
+    <div class="gallery reveal" id="galleryPhotos" data-gallery role="region" aria-label="웨딩 사진">
+      <img src="assets/photos/g1.jpg" data-full="assets/photos/g1-full.jpg" alt="정원 조명 아래서 웃는 두 사람" loading="lazy" decoding="async">
+      <img src="assets/photos/g2.jpg" data-full="assets/photos/g2-full.jpg" alt="케이크를 들고 마주 보는 두 사람" loading="lazy" decoding="async">
+      <img src="assets/photos/g3.jpg" data-full="assets/photos/g3-full.jpg" alt="꽃으로 둘러싸인 정원의 두 사람" loading="lazy" decoding="async">
+      <img src="assets/photos/g4.jpg" data-full="assets/photos/g4-full.jpg" alt="함께 붉은 리본을 묶는 두 사람" loading="lazy" decoding="async">
+      <img src="assets/photos/g5.jpg" data-full="assets/photos/g5-full.jpg" alt="붉은 리본을 들고 나란히 선 두 사람" loading="lazy" decoding="async">
+      <img src="assets/photos/g6.jpg" data-full="assets/photos/g6-full.jpg" alt="붉은 리본을 사이에 두고 마주 보는 두 사람" loading="lazy" decoding="async">
+      <img src="assets/photos/g7.jpg" data-full="assets/photos/g7-full.jpg" alt="붉은 리본으로 장난치는 두 사람" loading="lazy" decoding="async">
+      <img src="assets/photos/g8.jpg" data-full="assets/photos/g8-full.jpg" alt="나무 벽 앞에서 손을 맞잡은 두 사람" loading="lazy" decoding="async">
+      <img src="assets/photos/g9.jpg" data-full="assets/photos/g9-full.jpg" alt="정원 조명 아래 팔짱을 낀 두 사람" loading="lazy" decoding="async">
+      <img src="assets/photos/g10.jpg" data-full="assets/photos/g10-full.jpg" alt="창가에 나란히 앉은 두 사람" loading="lazy" decoding="async">
+      <img src="assets/photos/g11.jpg" data-full="assets/photos/g11-full.jpg" alt="골프채를 들고 마주 웃는 두 사람" loading="lazy" decoding="async">
+      <img src="assets/photos/g12.jpg" data-full="assets/photos/g12-full.jpg" alt="플루트와 골프채를 든 두 사람" loading="lazy" decoding="async">
+      <img src="assets/photos/g13.jpg" data-full="assets/photos/g13-full.jpg" alt="0221 풍선 너머로 마주 보는 두 사람" loading="lazy" decoding="async">
+      <img src="assets/photos/g14.jpg" data-full="assets/photos/g14-full.jpg" alt="꽃다발 너머로 웃는 신랑" loading="lazy" decoding="async">
+      <img src="assets/photos/g15.jpg" data-full="assets/photos/g15-full.jpg" alt="꽃다발을 등 뒤에 든 신랑" loading="lazy" decoding="async">
+      <img src="assets/photos/g16.jpg" data-full="assets/photos/g16-full.jpg" alt="햇살이 드는 나무 벽 앞에 선 두 사람" loading="lazy" decoding="async">
+      <img src="assets/photos/g17.jpg" data-full="assets/photos/g17-full.jpg" alt="플루트를 든 신부" loading="lazy" decoding="async">
+      <img src="assets/photos/g18.jpg" data-full="assets/photos/g18-full.jpg" alt="플루트를 든 신부의 흑백 사진" loading="lazy" decoding="async">
+    </div>
+    <div class="gallery-controls" hidden>
+      <button type="button" aria-label="이전 사진" aria-controls="galleryPhotos" data-gallery-step="-1" disabled>
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m10 3-5 5 5 5"/></svg>
+      </button>
+      <span class="gallery-position" aria-live="polite"></span>
+      <button type="button" aria-label="다음 사진" aria-controls="galleryPhotos" data-gallery-step="1">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg>
+      </button>
+      <button type="button" class="gallery-rotation" aria-label="슬라이드쇼 일시정지" aria-controls="galleryPhotos">
+        <svg class="gallery-pause-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 4v8m4-8v8"/></svg>
+        <svg class="gallery-play-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><path d="m6 4 6 4-6 4z"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- 오시는 길 -->
+  <section>
+    <div class="sec-head reveal">
+      <h2>오시는 길</h2>
+    </div>
+    <p class="loc-name reveal">문정 루이비스컨벤션 그레이스홀</p>
+    <p class="loc-addr reveal">서울 송파구 법원로9길 26<br>H비즈니스파크 D동 지하 1층<br><button type="button" data-copy="서울 송파구 법원로9길 26">주소 복사</button></p>
+    <div class="venue-map">
+      <div id="venueMap" role="region" aria-label="문정 루이비스컨벤션 예식장 위치 지도"></div>
+      <a class="venue-map-fallback" href="https://www.openstreetmap.org/?mlat=37.4841717&amp;mlon=127.1166254#map=17/37.4841717/127.1166254" target="_blank" rel="noopener">지도 열기</a>
+    </div>
+    <div class="map-btns reveal">
+      <button type="button" data-map="naver"><img src="assets/naver-map.jpg" alt="" width="16" height="16">네이버지도</button>
+      <button type="button" data-map="kakao"><img src="assets/kakao-map.jpg" alt="" width="16" height="16">카카오맵</button>
+      <button type="button" data-map="tmap"><img src="assets/tmap.jpg" alt="" width="16" height="16">티맵</button>
+    </div>
+    <dl class="traffic reveal">
+      <dt>지하철</dt><dd>8호선 문정역</dd>
+      <dt>주차</dt><dd>H비즈니스파크 주차장</dd>
+    </dl>
+  </section>
+
+  <!-- 마음 전하실 곳 -->
+  <section class="account-section">
+    <div class="sec-head reveal">
+      <h2>마음 전하실 곳</h2>
+    </div>
+    <p class="account-intro reveal">참석이 어려우신 분들을 위해<br>계좌번호를 기재하였습니다.</p>
+    <div class="acc reveal">
+      <button data-acc>신랑측 계좌번호</button>
+      <div class="acc-body">
+        <div class="acc-row"><div>신랑 오승준<small>우리은행 1002-742-354404</small></div><button class="copy-btn" data-copy="1002-742-354404">복사</button></div>
+      </div>
+    </div>
+    <div class="acc reveal">
+      <button data-acc>신부측 계좌번호</button>
+      <div class="acc-body">
+        <div class="acc-row"><div>신부 엄정은<small>국민은행 020602-04-217060</small></div><button class="copy-btn" data-copy="020602-04-217060">복사</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 방명록 -->
+  <section>
+    <div class="sec-head reveal">
+      <h2>방명록</h2>
+      <p>두 사람에게 축하의 한마디를 남겨주세요</p>
+    </div>
+    <div class="gb-list" id="gbList"><p class="gb-empty">불러오는 중…</p></div>
+    <button class="gb-more" id="gbMore" hidden>더보기</button>
+    <button class="btn-main gb-write" onclick="document.getElementById('gbWrite').classList.add('open')">축하 메시지 남기기</button>
+  </section>
+
+  <footer data-nav="마무리">
+    <img class="closing-photo reveal" src="assets/photos/closing.jpg" alt="두 사람 사진" loading="lazy" decoding="async">
+    <h2 class="reveal">Encore</h2>
+    <p class="reveal">끝이 아닌 시작의 무대에<br>함께해 주셔서 감사합니다.</p>
+    <div class="share reveal">
+      <button class="kakao" data-share="kakao">카카오톡 공유</button>
+      <button data-share="link">링크 복사</button>
+    </div>
+  </footer>
+</div>
+
+<!-- 연락하기 -->
+<div class="modal" id="contact">
+  <div class="sheet contact-sheet">
+    <h3>연락하기</h3>
+    <div class="contact-group">
+      <p class="side">신랑측</p>
+      <div class="c-row"><span class="r">신랑</span><span class="n">오승준</span><a href="tel:010-0000-0000" aria-label="신랑에게 전화">전화</a><a href="sms:010-0000-0000" aria-label="신랑에게 문자">문자</a></div>
+      <div class="c-row"><span class="r">아버지</span><span class="n">오진일</span><a href="tel:010-0000-0000" aria-label="신랑 아버지에게 전화">전화</a><a href="sms:010-0000-0000" aria-label="신랑 아버지에게 문자">문자</a></div>
+      <div class="c-row"><span class="r">어머니</span><span class="n">강은순</span><a href="tel:010-0000-0000" aria-label="신랑 어머니에게 전화">전화</a><a href="sms:010-0000-0000" aria-label="신랑 어머니에게 문자">문자</a></div>
+    </div>
+    <div class="contact-group">
+      <p class="side">신부측</p>
+      <div class="c-row"><span class="r">신부</span><span class="n">엄정은</span><a href="tel:010-0000-0000" aria-label="신부에게 전화">전화</a><a href="sms:010-0000-0000" aria-label="신부에게 문자">문자</a></div>
+      <div class="c-row"><span class="r">아버지</span><span class="n">엄태억</span><a href="tel:010-0000-0000" aria-label="신부 아버지에게 전화">전화</a><a href="sms:010-0000-0000" aria-label="신부 아버지에게 문자">문자</a></div>
+      <div class="c-row"><span class="r">어머니</span><span class="n">이옥주</span><a href="tel:010-0000-0000" aria-label="신부 어머니에게 전화">전화</a><a href="sms:010-0000-0000" aria-label="신부 어머니에게 문자">문자</a></div>
+    </div>
   </div>
+</div>
+
+<!-- 방명록 작성 -->
+<div class="modal" id="gbWrite">
+  <form class="sheet" id="gbForm">
+    <h3>축하 메시지 남기기</h3>
+    <input class="field" name="name" placeholder="성함" maxlength="20" required>
+    <input class="field" name="pw" type="password" placeholder="비밀번호 (삭제할 때 필요, 4자 이상)" minlength="4" maxlength="20" required autocomplete="new-password">
+    <textarea class="field" name="msg" placeholder="축하 메시지 (300자 이내)" maxlength="300" required></textarea>
+    <button class="btn-main" style="margin-top:8px">남기기</button>
+  </form>
+</div>
+
+<!-- 방명록 삭제 -->
+<div class="modal" id="gbDelete">
+  <form class="sheet" id="gbDelForm">
+    <h3>메시지 삭제</h3>
+    <p class="sub">작성할 때 입력한 비밀번호를 입력해 주세요</p>
+    <input class="field" name="pw" type="password" placeholder="비밀번호" required autocomplete="current-password">
+    <button class="btn-main" style="margin-top:8px">삭제하기</button>
+  </form>
+</div>
+
+<script>
+  window.WEDDING = {
+    date: '2027-02-21T16:40:00+09:00',
+    // 방명록 저장 주소 (Google Apps Script 웹 앱 URL). 비어 있으면 data/guestbook.json 을 읽기만 함
+    api: '',
+    // 카카오 개발자 JavaScript 키. 비어 있으면 휴대폰 기본 공유창을 띄움
+    kakaoKey: '',
+    venue: '루이비스컨벤션 송파문정점',
+    // 다음 섹션이 화면 위 20%에 닿으면 활성 점을 바꿈
+    navLine: 0.2,
+  };
+
+  // 바텀시트 공통: 바깥 누르면 닫힘
+  document.querySelectorAll('.modal').forEach((m) => m.addEventListener('click', (e) => { if (e.target === m) m.classList.remove('open'); }));
+  const closeSheet = (id) => document.getElementById(id).classList.remove('open');
+
+  // 'N일 남았습니다' 문구 (당일·지난 뒤 문구도 처리)
+  (function () {
+    const t0 = new Date(); t0.setHours(0, 0, 0, 0);
+    const t1 = new Date(WEDDING.date); t1.setHours(0, 0, 0, 0);
+    const days = Math.round((t1 - t0) / 86400000);
+    const line = document.getElementById('ddayLine');
+    if (days > 0) document.getElementById('ddayDays').textContent = days + '일';
+    else if (days === 0) line.innerHTML = '오늘은 승준 <span class="heart">♥</span> 정은의 결혼식 날입니다';
+    else line.innerHTML = '승준 <span class="heart">♥</span> 정은이 함께한 지 <strong>' + (-days) + '일</strong>';
+  })();
+
+  // 오시는 길 지도
+  document.addEventListener('DOMContentLoaded', () => {
+    const leaflet = window.L;
+    if (!leaflet) return;
+    const mapElement = document.getElementById('venueMap');
+    const fallback = document.querySelector('.venue-map-fallback');
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+
+      const venue = [37.4841717, 127.1166254];
+      const map = leaflet.map(mapElement, { scrollWheelZoom: false, zoomControl: false }).setView(venue, 17);
+      map.attributionControl.setPrefix(false);
+      leaflet.control.zoom({ zoomInTitle: '지도 확대', zoomOutTitle: '지도 축소' }).addTo(map);
+      const tiles = leaflet.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19,
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+      });
+      tiles.once('tileload', () => { fallback.hidden = true; });
+      tiles.addTo(map);
+      leaflet.marker(venue, { alt: 'H비즈니스파크 위치' }).addTo(map)
+        .bindPopup('문정 루이비스컨벤션 그레이스홀');
+    }, { rootMargin: '180px' });
+    observer.observe(mapElement);
+  });
+
+  // 지도 앱 열기
+  document.querySelectorAll('[data-map]').forEach((b) => b.addEventListener('click', () => {
+    const q = encodeURIComponent(WEDDING.venue);
+    if (!q) return showToast('예식장이 확정되면 연결됩니다');
+    const url = { naver: `https://map.naver.com/p/search/${q}`, kakao: `https://map.kakao.com/link/search/${q}`, tmap: `tmap://search?name=${q}` }[b.dataset.map];
+    if (b.dataset.map === 'tmap') location.href = url; else open(url, '_blank');
+  }));
+
+  // 서버(Apps Script) 호출. text/plain 으로 보내야 CORS 사전 요청이 생기지 않음
+  async function api(payload) {
+    const r = await fetch(WEDDING.api, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) });
+    const j = await r.json();
+    if (!j.ok) throw new Error(j.error || 'error');
+    return j;
+  }
+  async function submitting(form, fn) {
+    const btn = form.querySelector('button'); btn.disabled = true;
+    try { await fn(); } finally { btn.disabled = false; }
+  }
+
+  // 방명록
+  (function () {
+    const list = document.getElementById('gbList'), more = document.getElementById('gbMore');
+    const PAGE = 5;
+    let entries = [], shown = PAGE, delId = null;
+    const fmt = (iso) => { const d = new Date(iso); return `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`; };
+    function render() {
+      list.replaceChildren();
+      if (!entries.length) { list.innerHTML = '<p class="gb-empty">첫 번째 축하 메시지를 남겨주세요</p>'; more.hidden = true; return; }
+      entries.slice(0, shown).forEach((x) => {
+        const el = document.createElement('article');
+        el.className = 'gb-item';
+        el.innerHTML = '<div class="top"><span class="who"></span><span class="when"></span><button class="del" aria-label="삭제">&times;</button></div><p class="msg"></p>';
+        el.querySelector('.who').textContent = x.name;   // 사용자 입력은 textContent 로만 넣음
+        el.querySelector('.when').textContent = fmt(x.at);
+        el.querySelector('.msg').textContent = x.msg;
+        el.querySelector('.del').onclick = () => { delId = x.id; document.getElementById('gbDelete').classList.add('open'); };
+        list.appendChild(el);
+      });
+      more.hidden = entries.length <= shown;
+    }
+    const set = (arr) => { entries = arr.slice().sort((a, b) => (a.at < b.at ? 1 : -1)); render(); };
+    more.onclick = () => { shown += PAGE; render(); };
+
+    (WEDDING.api ? fetch(WEDDING.api + '?type=guestbook').then((r) => r.json()).then((j) => j.entries)
+                 : fetch('data/guestbook.json', { cache: 'no-store' }).then((r) => r.json()))
+      .then(set).catch(() => { list.innerHTML = '<p class="gb-empty">방명록을 불러오지 못했습니다</p>'; });
+
+    document.getElementById('gbForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const f = e.target, d = Object.fromEntries(new FormData(f));
+      submitting(f, async () => {
+        if (WEDDING.api) {
+          try { set((await api({ type: 'guestbook', ...d })).entries); }
+          catch { return showToast('저장에 실패했습니다. 잠시 후 다시 시도해 주세요'); }
+          showToast('축하 메시지가 등록되었습니다');
+        } else {
+          set([{ id: 'local-' + Date.now(), name: d.name, msg: d.msg, at: new Date().toISOString() }, ...entries]);
+          showToast('미리보기: 저장 주소 연결 후 실제로 저장됩니다');
+        }
+        f.reset(); closeSheet('gbWrite');
+      });
+    });
+
+    document.getElementById('gbDelForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const f = e.target, pw = new FormData(f).get('pw');
+      submitting(f, async () => {
+        if (WEDDING.api) {
+          try { set((await api({ type: 'guestbook-delete', id: delId, pw })).entries); }
+          catch (err) { return showToast(err.message === 'password' ? '비밀번호가 맞지 않습니다' : '삭제에 실패했습니다'); }
+        } else set(entries.filter((x) => x.id !== delId));
+        f.reset(); closeSheet('gbDelete'); showToast('삭제되었습니다');
+      });
+    });
+  })();
+
+</script>
+<script src="assets/common.js?v=202611251539"></script>
+<script>
+  const gallery = document.getElementById('galleryPhotos');
+  const photos = Array.from(gallery.querySelectorAll('img'));
+  const controls = document.querySelector('.gallery-controls');
+  const [previous, next] = controls.querySelectorAll('[data-gallery-step]');
+  const position = controls.querySelector('.gallery-position');
+  const rotation = controls.querySelector('.gallery-rotation');
+  const pauseIcon = rotation.querySelector('.gallery-pause-icon');
+  const playIcon = rotation.querySelector('.gallery-play-icon');
+  const gallerySection = gallery.closest('section');
+  const lightbox = document.querySelector('.lightbox');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const canHover = matchMedia('(hover: hover)');
+  let currentPhoto = -1;
+  let autoRotate = !reducedMotion.matches;
+  let inView = false;
+  let rotationTimer;
+
+  function goToPhoto(index, behavior = 'auto') {
+    gallery.scrollTo({ left: index * gallery.clientWidth, behavior });
+  }
+
+  function scheduleRotation() {
+    clearTimeout(rotationTimer);
+    if (!autoRotate || !inView || document.hidden) return;
+    rotationTimer = setTimeout(() => {
+      const hovered = canHover.matches && gallerySection.matches(':hover');
+      const focused = gallerySection.querySelector(':focus-visible');
+      if (!hovered && (!focused || focused === rotation) && !lightbox?.classList.contains('open')) {
+        const following = (currentPhoto + 1) % photos.length;
+        goToPhoto(following, following === 0 ? 'instant' : 'auto');
+      }
+      scheduleRotation();
+    }, 4000);
+  }
+
+  function syncRotationControl() {
+    rotation.setAttribute('aria-label', autoRotate ? '슬라이드쇼 일시정지' : '슬라이드쇼 재생');
+    pauseIcon.toggleAttribute('hidden', !autoRotate);
+    playIcon.toggleAttribute('hidden', autoRotate);
+    position.setAttribute('aria-live', autoRotate ? 'off' : 'polite');
+    scheduleRotation();
+  }
+
+  function updateGalleryPosition() {
+    const index = Math.max(0, Math.min(photos.length - 1, Math.round(gallery.scrollLeft / gallery.clientWidth)));
+    if (index === currentPhoto) return;
+    photos.forEach((photo, i) => { photo.tabIndex = i === index ? 0 : -1; });
+    currentPhoto = index;
+    previous.disabled = index === 0;
+    next.disabled = index === photos.length - 1;
+    position.textContent = `${index + 1} / ${photos.length}`;
+    scheduleRotation();
+  }
+
+  [previous, next].forEach((button) => button.addEventListener('click', () => {
+    goToPhoto(currentPhoto + Number(button.dataset.galleryStep));
+    scheduleRotation();
+  }));
+  rotation.addEventListener('click', () => {
+    autoRotate = !autoRotate;
+    syncRotationControl();
+  });
+  reducedMotion.addEventListener('change', (event) => {
+    if (!event.matches) return;
+    autoRotate = false;
+    syncRotationControl();
+  });
+  document.addEventListener('visibilitychange', scheduleRotation);
+  gallery.addEventListener('pointerdown', scheduleRotation, { passive: true });
+  photos.forEach((photo) => {
+    photo.setAttribute('role', 'button');
+    photo.setAttribute('aria-label', photo.alt + ' 크게 보기');
+    photo.addEventListener('keydown', (event) => {
+      if (event.key !== 'Enter' && event.key !== ' ') return;
+      event.preventDefault();
+      photo.click();
+    });
+  });
+  gallery.addEventListener('scroll', updateGalleryPosition, { passive: true });
+  const galleryResize = new ResizeObserver(() => {
+    goToPhoto(currentPhoto, 'instant');
+    updateGalleryPosition();
+  });
+  const galleryVisibility = new IntersectionObserver(([entry]) => {
+    inView = entry.intersectionRatio >= .5;
+    scheduleRotation();
+  }, { threshold: .5 });
+  updateGalleryPosition();
+  galleryResize.observe(gallery);
+  galleryVisibility.observe(gallery);
+  syncRotationControl();
+  controls.hidden = false;
+</script>
 </body>
 </html>

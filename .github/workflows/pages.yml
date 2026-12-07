@@ -26,7 +26,7 @@ jobs:
       - name: Prepare site
         run: |
           mkdir _site
-          cp -r index.html design*.html assets data _site/
+          cp -r index.html design4-duet.html assets data _site/
 
       - uses: actions/upload-pages-artifact@v3
         with:
