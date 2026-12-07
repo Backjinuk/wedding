@@ -49,7 +49,8 @@
   .hero h1 { font-family: var(--en); font-weight: 400; font-size: clamp(34px, 9vw, 44px); line-height: 1.12; color: var(--accent); padding: 0 24px; }
   .hero h1 em { color: var(--gold-ink); }
   .hero-photo { margin-top: 22px; }
-  .hero-photo img { width: 100%; aspect-ratio: 4/5; object-fit: cover; }
+  .hero-photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 72%; }
+  .hero-photo-followup { margin-top: 0; }
   @keyframes up { from { opacity: 0; transform: translateY(14px); } }
   .green-band { background: var(--green); color: #f1ece0; padding: 24px 24px 32px; text-align: center; }
   .green-band .names { font-size: 22px; font-weight: 600; letter-spacing: .04em; }
@@ -57,7 +58,8 @@
   .green-band .info { font-size: 14px; color: #e8e3d6; margin-top: 8px; line-height: 1.9; }
 
   /* 인사말 */
-  .poem { font-size: 15px; line-height: 2.1; }
+  .poem { font-size: 15px; line-height: 2.1; word-break: keep-all; }
+  .poem b { color: var(--accent); font-weight: 650; }
   .family { margin: 32px auto 0; display: inline-grid; grid-template-columns: auto auto auto; column-gap: 10px; align-items: baseline; font-size: 15px; line-height: 2.4; text-align: left; }
   .family .rel { color: var(--muted); font-size: 13px; }
   .family b { font-size: 17px; }
@@ -96,21 +98,11 @@
   .field { width: 100%; padding: 14px; border: 1px solid var(--line); border-radius: 12px; margin-bottom: 10px; font: inherit; background: #fff; }
 
   /* 갤러리 */
-  .gallery { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: 8px; }
-  .gallery::-webkit-scrollbar { display: none; }
-  .gallery img { flex: 0 0 100%; min-width: 0; width: 100%; aspect-ratio: 2/3; object-fit: cover; scroll-snap-align: start; cursor: zoom-in; }
-  .gallery img:focus-visible { outline: 2px solid var(--gold-ink); outline-offset: -3px; }
-  .gallery-controls { position: relative; display: grid; grid-template-columns: auto auto auto; justify-content: center; align-items: center; gap: 18px; margin-top: 14px; }
-  .gallery-controls[hidden] { display: none; }
-  .gallery-controls button { min-width: 44px; min-height: 44px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; color: var(--accent); background: var(--card); }
-  .gallery-controls button:disabled { opacity: .45; cursor: default; }
-  .gallery-controls svg { width: 16px; height: 16px; }
-  .gallery-position { min-width: 7ch; color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
-  .gallery-controls .gallery-rotation { position: absolute; inset-inline-end: 0; background: transparent; }
-  .gallery-rotation [hidden] { display: none; }
-  @media (prefers-reduced-motion: no-preference) {
-    .gallery { scroll-behavior: smooth; }
-  }
+  .wrap > .gallery-section { padding-inline: 0; }
+  .gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(4px, 1.25vw, 7px); }
+  .gallery button { display: block; min-width: 0; background: var(--bg); cursor: zoom-in; }
+  .gallery button:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
+  .gallery img { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: center 60%; }
 
   /* 오시는 길 / 계좌 */
   .loc-name { font-size: 17px; font-weight: 600; }
@@ -159,6 +151,7 @@
 
   /* 섹션 이동 */
   .pager { right: max(2px, calc(50% - 213px)); gap: 0; }
+  .pager[hidden] { display: none; }
   .pager button, .pager button.on { display: grid; place-items: center; width: 24px; height: 24px; background: none; box-shadow: none; }
   .pager button::before { content: ''; width: 6px; height: 6px; border-radius: 4px; background: #817d70; box-shadow: 0 0 0 1.5px var(--bg); }
   .pager button.on::before { height: 14px; background: var(--accent); }
@@ -235,10 +228,13 @@
   <!-- 메인 -->
   <header class="hero" data-nav="첫 화면">
     <h1>A Perfect <em>Duet</em></h1>
-    <div class="hero-photo"><img src="assets/photos/main.jpg" alt="메인 사진" fetchpriority="high"></div>
+    <div class="hero-photo"><img src="assets/photos/hero-0221.jpg" alt="0221 풍선 너머로 정면을 바라보는 승준과 정은" fetchpriority="high"></div>
     <div class="green-band">
       <p class="names">오승준<span>&amp;</span>엄정은</p>
       <p class="info">2027년 2월 21일 일요일 오후 4시 40분<br>문정 루이비스컨벤션 그레이스홀</p>
+    </div>
+    <div class="hero-photo hero-photo-followup">
+      <img src="assets/photos/g13-full.jpg" alt="0221 풍선 너머로 서로를 바라보는 승준과 정은" loading="lazy" decoding="async">
     </div>
   </header>
 
@@ -248,10 +244,12 @@
       <h2>초대합니다</h2>
     </div>
     <p class="poem reveal">
-      서로의 하루에 귀 기울이며<br>
-      천천히 같은 박자로 걸어온 저희가<br>
-      이제 부부로 첫걸음을 내딛습니다.<br><br>
-      소중한 분들을 모시고 그 시작을 함께하고 싶습니다.
+      맑은 <b>플루트</b>의 선율처럼 다정한 사람과<br>
+      푸른 <b>그린</b> 위의 한 타처럼 한결같은 사람이<br>
+      서로의 박자에 발을 맞추게 되었습니다.<br><br>
+      이제 두 사람이 함께 연주할<br>
+      평생의 첫 마디를 시작하려 합니다.<br>
+      귀한 걸음으로 축복해 주세요.
     </p>
     <div class="family reveal">
       <span>오진일 · 강은순</span><span class="rel">의 아들</span><b>오승준</b>
@@ -322,42 +320,29 @@
   </section>
 
   <!-- 갤러리 -->
-  <section class="gallery-section">
+  <section class="gallery-section" data-hide-pager>
     <div class="sec-head reveal">
       <h2>웨딩 갤러리</h2>
     </div>
-    <div class="gallery reveal" id="galleryPhotos" data-gallery role="region" aria-label="웨딩 사진">
-      <img src="assets/photos/g1.jpg" data-full="assets/photos/g1-full.jpg" alt="정원 조명 아래서 웃는 두 사람" loading="lazy" decoding="async">
-      <img src="assets/photos/g2.jpg" data-full="assets/photos/g2-full.jpg" alt="케이크를 들고 마주 보는 두 사람" loading="lazy" decoding="async">
-      <img src="assets/photos/g3.jpg" data-full="assets/photos/g3-full.jpg" alt="꽃으로 둘러싸인 정원의 두 사람" loading="lazy" decoding="async">
-      <img src="assets/photos/g4.jpg" data-full="assets/photos/g4-full.jpg" alt="함께 붉은 리본을 묶는 두 사람" loading="lazy" decoding="async">
-      <img src="assets/photos/g5.jpg" data-full="assets/photos/g5-full.jpg" alt="붉은 리본을 들고 나란히 선 두 사람" loading="lazy" decoding="async">
-      <img src="assets/photos/g6.jpg" data-full="assets/photos/g6-full.jpg" alt="붉은 리본을 사이에 두고 마주 보는 두 사람" loading="lazy" decoding="async">
-      <img src="assets/photos/g7.jpg" data-full="assets/photos/g7-full.jpg" alt="붉은 리본으로 장난치는 두 사람" loading="lazy" decoding="async">
-      <img src="assets/photos/g8.jpg" data-full="assets/photos/g8-full.jpg" alt="나무 벽 앞에서 손을 맞잡은 두 사람" loading="lazy" decoding="async">
-      <img src="assets/photos/g9.jpg" data-full="assets/photos/g9-full.jpg" alt="정원 조명 아래 팔짱을 낀 두 사람" loading="lazy" decoding="async">
-      <img src="assets/photos/g10.jpg" data-full="assets/photos/g10-full.jpg" alt="창가에 나란히 앉은 두 사람" loading="lazy" decoding="async">
-      <img src="assets/photos/g11.jpg" data-full="assets/photos/g11-full.jpg" alt="골프채를 들고 마주 웃는 두 사람" loading="lazy" decoding="async">
-      <img src="assets/photos/g12.jpg" data-full="assets/photos/g12-full.jpg" alt="플루트와 골프채를 든 두 사람" loading="lazy" decoding="async">
-      <img src="assets/photos/g13.jpg" data-full="assets/photos/g13-full.jpg" alt="0221 풍선 너머로 마주 보는 두 사람" loading="lazy" decoding="async">
-      <img src="assets/photos/g14.jpg" data-full="assets/photos/g14-full.jpg" alt="꽃다발 너머로 웃는 신랑" loading="lazy" decoding="async">
-      <img src="assets/photos/g15.jpg" data-full="assets/photos/g15-full.jpg" alt="꽃다발을 등 뒤에 든 신랑" loading="lazy" decoding="async">
-      <img src="assets/photos/g16.jpg" data-full="assets/photos/g16-full.jpg" alt="햇살이 드는 나무 벽 앞에 선 두 사람" loading="lazy" decoding="async">
-      <img src="assets/photos/g17.jpg" data-full="assets/photos/g17-full.jpg" alt="플루트를 든 신부" loading="lazy" decoding="async">
-      <img src="assets/photos/g18.jpg" data-full="assets/photos/g18-full.jpg" alt="플루트를 든 신부의 흑백 사진" loading="lazy" decoding="async">
-    </div>
-    <div class="gallery-controls" hidden>
-      <button type="button" aria-label="이전 사진" aria-controls="galleryPhotos" data-gallery-step="-1" disabled>
-        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m10 3-5 5 5 5"/></svg>
-      </button>
-      <span class="gallery-position" aria-live="polite"></span>
-      <button type="button" aria-label="다음 사진" aria-controls="galleryPhotos" data-gallery-step="1">
-        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg>
-      </button>
-      <button type="button" class="gallery-rotation" aria-label="슬라이드쇼 일시정지" aria-controls="galleryPhotos">
-        <svg class="gallery-pause-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 4v8m4-8v8"/></svg>
-        <svg class="gallery-play-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><path d="m6 4 6 4-6 4z"/></svg>
-      </button>
+    <div class="gallery" data-gallery role="group" aria-label="웨딩 사진">
+      <button type="button"><img src="assets/photos/g1.jpg" data-full="assets/photos/g1-full.jpg" alt="정원 조명 아래서 웃는 두 사람" loading="lazy" decoding="async"></button>
+      <button type="button"><img src="assets/photos/g2.jpg" data-full="assets/photos/g2-full.jpg" alt="케이크를 들고 마주 보는 두 사람" loading="lazy" decoding="async"></button>
+      <button type="button"><img src="assets/photos/g3.jpg" data-full="assets/photos/g3-full.jpg" alt="꽃으로 둘러싸인 정원의 두 사람" loading="lazy" decoding="async"></button>
+      <button type="button"><img src="assets/photos/g4.jpg" data-full="assets/photos/g4-full.jpg" alt="함께 붉은 리본을 묶는 두 사람" loading="lazy" decoding="async"></button>
+      <button type="button"><img src="assets/photos/g5.jpg" data-full="assets/photos/g5-full.jpg" alt="붉은 리본을 들고 나란히 선 두 사람" loading="lazy" decoding="async"></button>
+      <button type="button"><img src="assets/photos/g6.jpg" data-full="assets/photos/g6-full.jpg" alt="붉은 리본을 사이에 두고 마주 보는 두 사람" loading="lazy" decoding="async"></button>
+      <button type="button"><img src="assets/photos/g7.jpg" data-full="assets/photos/g7-full.jpg" alt="붉은 리본으로 장난치는 두 사람" loading="lazy" decoding="async"></button>
+      <button type="button"><img src="assets/photos/g8.jpg" data-full="assets/photos/g8-full.jpg" alt="나무 벽 앞에서 손을 맞잡은 두 사람" loading="lazy" decoding="async"></button>
+      <button type="button"><img src="assets/photos/g9.jpg" data-full="assets/photos/g9-full.jpg" alt="정원 조명 아래 팔짱을 낀 두 사람" loading="lazy" decoding="async"></button>
+      <button type="button"><img src="assets/photos/g10.jpg" data-full="assets/photos/g10-full.jpg" alt="창가에 나란히 앉은 두 사람" loading="lazy" decoding="async"></button>
+      <button type="button"><img src="assets/photos/g11.jpg" data-full="assets/photos/g11-full.jpg" alt="골프채를 들고 마주 웃는 두 사람" loading="lazy" decoding="async"></button>
+      <button type="button"><img src="assets/photos/g12.jpg" data-full="assets/photos/g12-full.jpg" alt="플루트와 골프채를 든 두 사람" loading="lazy" decoding="async"></button>
+      <button type="button"><img src="assets/photos/g13.jpg" data-full="assets/photos/g13-full.jpg" alt="0221 풍선 너머로 마주 보는 두 사람" loading="lazy" decoding="async"></button>
+      <button type="button"><img src="assets/photos/g14.jpg" data-full="assets/photos/g14-full.jpg" alt="꽃다발 너머로 웃는 신랑" loading="lazy" decoding="async"></button>
+      <button type="button"><img src="assets/photos/g15.jpg" data-full="assets/photos/g15-full.jpg" alt="꽃다발을 등 뒤에 든 신랑" loading="lazy" decoding="async"></button>
+      <button type="button"><img src="assets/photos/g16.jpg" data-full="assets/photos/g16-full.jpg" alt="햇살이 드는 나무 벽 앞에 선 두 사람" loading="lazy" decoding="async"></button>
+      <button type="button"><img src="assets/photos/g17.jpg" data-full="assets/photos/g17-full.jpg" alt="플루트를 든 신부" loading="lazy" decoding="async"></button>
+      <button type="button"><img src="assets/photos/g18.jpg" data-full="assets/photos/g18-full.jpg" alt="플루트를 든 신부의 흑백 사진" loading="lazy" decoding="async"></button>
     </div>
   </section>
 
@@ -596,100 +581,6 @@
   })();
 
 </script>
-<script src="assets/common.js?v=202611251539"></script>
-<script>
-  const gallery = document.getElementById('galleryPhotos');
-  const photos = Array.from(gallery.querySelectorAll('img'));
-  const controls = document.querySelector('.gallery-controls');
-  const [previous, next] = controls.querySelectorAll('[data-gallery-step]');
-  const position = controls.querySelector('.gallery-position');
-  const rotation = controls.querySelector('.gallery-rotation');
-  const pauseIcon = rotation.querySelector('.gallery-pause-icon');
-  const playIcon = rotation.querySelector('.gallery-play-icon');
-  const gallerySection = gallery.closest('section');
-  const lightbox = document.querySelector('.lightbox');
-  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  const canHover = matchMedia('(hover: hover)');
-  let currentPhoto = -1;
-  let autoRotate = !reducedMotion.matches;
-  let inView = false;
-  let rotationTimer;
-
-  function goToPhoto(index, behavior = 'auto') {
-    gallery.scrollTo({ left: index * gallery.clientWidth, behavior });
-  }
-
-  function scheduleRotation() {
-    clearTimeout(rotationTimer);
-    if (!autoRotate || !inView || document.hidden) return;
-    rotationTimer = setTimeout(() => {
-      const hovered = canHover.matches && gallerySection.matches(':hover');
-      const focused = gallerySection.querySelector(':focus-visible');
-      if (!hovered && (!focused || focused === rotation) && !lightbox?.classList.contains('open')) {
-        const following = (currentPhoto + 1) % photos.length;
-        goToPhoto(following, following === 0 ? 'instant' : 'auto');
-      }
-      scheduleRotation();
-    }, 4000);
-  }
-
-  function syncRotationControl() {
-    rotation.setAttribute('aria-label', autoRotate ? '슬라이드쇼 일시정지' : '슬라이드쇼 재생');
-    pauseIcon.toggleAttribute('hidden', !autoRotate);
-    playIcon.toggleAttribute('hidden', autoRotate);
-    position.setAttribute('aria-live', autoRotate ? 'off' : 'polite');
-    scheduleRotation();
-  }
-
-  function updateGalleryPosition() {
-    const index = Math.max(0, Math.min(photos.length - 1, Math.round(gallery.scrollLeft / gallery.clientWidth)));
-    if (index === currentPhoto) return;
-    photos.forEach((photo, i) => { photo.tabIndex = i === index ? 0 : -1; });
-    currentPhoto = index;
-    previous.disabled = index === 0;
-    next.disabled = index === photos.length - 1;
-    position.textContent = `${index + 1} / ${photos.length}`;
-    scheduleRotation();
-  }
-
-  [previous, next].forEach((button) => button.addEventListener('click', () => {
-    goToPhoto(currentPhoto + Number(button.dataset.galleryStep));
-    scheduleRotation();
-  }));
-  rotation.addEventListener('click', () => {
-    autoRotate = !autoRotate;
-    syncRotationControl();
-  });
-  reducedMotion.addEventListener('change', (event) => {
-    if (!event.matches) return;
-    autoRotate = false;
-    syncRotationControl();
-  });
-  document.addEventListener('visibilitychange', scheduleRotation);
-  gallery.addEventListener('pointerdown', scheduleRotation, { passive: true });
-  photos.forEach((photo) => {
-    photo.setAttribute('role', 'button');
-    photo.setAttribute('aria-label', photo.alt + ' 크게 보기');
-    photo.addEventListener('keydown', (event) => {
-      if (event.key !== 'Enter' && event.key !== ' ') return;
-      event.preventDefault();
-      photo.click();
-    });
-  });
-  gallery.addEventListener('scroll', updateGalleryPosition, { passive: true });
-  const galleryResize = new ResizeObserver(() => {
-    goToPhoto(currentPhoto, 'instant');
-    updateGalleryPosition();
-  });
-  const galleryVisibility = new IntersectionObserver(([entry]) => {
-    inView = entry.intersectionRatio >= .5;
-    scheduleRotation();
-  }, { threshold: .5 });
-  updateGalleryPosition();
-  galleryResize.observe(gallery);
-  galleryVisibility.observe(gallery);
-  syncRotationControl();
-  controls.hidden = false;
-</script>
+<script src="assets/common.js?v=20261207"></script>
 </body>
 </html>

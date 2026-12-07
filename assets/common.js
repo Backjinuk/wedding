@@ -104,11 +104,28 @@
       idx = (i + imgs.length) % imgs.length;
       resetZoom();
       big.src = imgs[idx].dataset.full || imgs[idx].src;
+      big.alt = imgs[idx].alt;
       cnt.textContent = `${idx + 1} / ${imgs.length}`;
     };
-    imgs.forEach((im, i) => im.addEventListener('click', () => { show(i); lb.classList.add('open'); document.body.style.overflow = 'hidden'; }));
-    const close = () => { lb.classList.remove('open'); document.body.style.overflow = ''; };
-    lb.querySelector('.lb-close').onclick = close;
+    const closeButton = lb.querySelector('.lb-close');
+    let openingButton;
+    imgs.forEach((im, i) => {
+      const button = im.closest('button');
+      if (button) button.setAttribute('aria-label', im.alt + ' 크게 보기');
+      (button || im).addEventListener('click', () => {
+        openingButton = button;
+        show(i);
+        lb.classList.add('open');
+        document.body.style.overflow = 'hidden';
+        closeButton.focus();
+      });
+    });
+    const close = () => {
+      lb.classList.remove('open');
+      document.body.style.overflow = '';
+      openingButton?.focus();
+    };
+    closeButton.onclick = close;
     lb.querySelector('.lb-prev').onclick = () => show(idx - 1);
     lb.querySelector('.lb-next').onclick = () => show(idx + 1);
     lb.addEventListener('click', (e) => { if (e.target === lb) close(); });
@@ -194,6 +211,7 @@
     if (scrollY >= document.documentElement.scrollHeight - innerHeight - 2) i = navTargets.length - 1;
     if (i === cur) return;
     cur = i;
+    pager.hidden = navTargets[i].hasAttribute('data-hide-pager');
     dots.forEach((d, k) => d.classList.toggle('on', k === i));
     const r = dots[i].getBoundingClientRect();
     label.textContent = labelOf(navTargets[i]);
